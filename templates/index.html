@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Business Idea Generator · IBM watsonx.ai</title>
+  <style>
+    /* ── Reset & base ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d27;
+      --surface2:  #22263a;
+      --border:    #2e3250;
+      --text:      #e8eaf6;
+      --muted:     #8b92b8;
+      --accent:    #5b6cf9;
+      --accent2:   #a78bfa;
+      --success:   #34d399;
+      --warn:      #fbbf24;
+      --danger:    #f87171;
+      --radius:    12px;
+      --shadow:    0 4px 24px rgba(0,0,0,.45);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ─────────────────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #141728 0%, #1e2240 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(91,108,249,.18);
+      border: 1px solid rgba(91,108,249,.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--accent2);
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .header-badge svg { width:14px; height:14px; flex-shrink:0; }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.5px;
+      background: linear-gradient(90deg, #7c8ef7, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14.5px;
+    }
+
+    /* ── Main layout ────────────────────────────────────────────────────── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* ── Card ───────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card { margin-top: 24px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title svg { width:20px; height:20px; color: var(--accent); flex-shrink:0; }
+
+    /* ── Form ───────────────────────────────────────────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 620px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    input, select, textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14.5px;
+      padding: 10px 14px;
+      width: 100%;
+      transition: border-color .2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity:.7; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(91,108,249,.18);
+    }
+
+    select option { background: var(--surface2); }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── Button ─────────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: opacity .2s, transform .1s;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #5b6cf9, #8b5cf6);
+      color: #fff;
+      width: 100%;
+      margin-top: 22px;
+      font-size: 15px;
+      padding: 14px;
+    }
+
+    .btn-primary:hover:not(:disabled) { opacity: .88; }
+
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      padding: 9px 18px;
+    }
+
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent2); }
+
+    /* ── Spinner ────────────────────────────────────────────────────────── */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Loading overlay ────────────────────────────────────────────────── */
+    #loading-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .loading-ring {
+      width: 56px; height: 56px;
+      border: 4px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .9s linear infinite;
+    }
+
+    /* ── Error box ──────────────────────────────────────────────────────── */
+    #error-box {
+      display: none;
+      background: rgba(248,113,113,.1);
+      border: 1px solid rgba(248,113,113,.4);
+      border-radius: 8px;
+      padding: 14px 18px;
+      color: var(--danger);
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    /* ── Result card ────────────────────────────────────────────────────── */
+    #result-section { display: none; }
+
+    .result-header {
+      background: linear-gradient(135deg, var(--surface2), #1c1f35);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .startup-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #7c8ef7, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 14.5px;
+      font-style: italic;
+    }
+
+    .result-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+
+    /* ── Sections grid ──────────────────────────────────────────────────── */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 620px) {
+      .sections-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .section-block.wide { grid-column: 1 / -1; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--accent2);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label svg { width:13px; height:13px; }
+
+    .section-content {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── Tags / pills ───────────────────────────────────────────────────── */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      background: rgba(91,108,249,.15);
+      border: 1px solid rgba(91,108,249,.3);
+      border-radius: 6px;
+      padding: 3px 11px;
+      font-size: 12.5px;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    .tag.green {
+      background: rgba(52,211,153,.12);
+      border-color: rgba(52,211,153,.3);
+      color: var(--success);
+    }
+
+    .tag.amber {
+      background: rgba(251,191,36,.12);
+      border-color: rgba(251,191,36,.3);
+      color: var(--warn);
+    }
+
+    /* ── Metrics row ────────────────────────────────────────────────────── */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .metrics-row { grid-template-columns: 1fr; }
+    }
+
+    .metric-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Action row ─────────────────────────────────────────────────────── */
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span { color: var(--accent2); }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<header>
+  <div class="header-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+      <path d="M2 17l10 5 10-5"/>
+      <path d="M2 12l10 5 10-5"/>
+    </svg>
+    Powered by IBM watsonx.ai · Granite 8B Code Instruct
+  </div>
+  <h1>AI Business Idea Generator</h1>
+  <p>Transform your vision into a fully-scoped startup concept in seconds</p>
+</header>
+
+<!-- ── Main ───────────────────────────────────────────────────────────────── -->
+<main>
+
+  <!-- Input form -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+      </svg>
+      Define Your Startup Parameters
+    </div>
+
+    <form id="idea-form">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="industry">Industry / Domain</label>
+          <select id="industry" required>
+            <option value="" disabled selected>Select an industry…</option>
+            <option>HealthTech</option>
+            <option>FinTech</option>
+            <option>EdTech</option>
+            <option>AgriTech</option>
+            <option>CleanTech / GreenTech</option>
+            <option>E-Commerce &amp; Retail</option>
+            <option>Real Estate &amp; PropTech</option>
+            <option>Logistics &amp; Supply Chain</option>
+            <option>HR &amp; Future of Work</option>
+            <option>LegalTech</option>
+            <option>Cybersecurity</option>
+            <option>Entertainment &amp; Media</option>
+            <option>Travel &amp; Hospitality</option>
+            <option>Food &amp; Beverage</option>
+            <option>Social Impact &amp; NGO</option>
+            <option>AI / Machine Learning</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Initial Budget Range</label>
+          <select id="budget" required>
+            <option value="" disabled selected>Select budget range…</option>
+            <option>Bootstrap (&lt; $10K)</option>
+            <option>Pre-seed ($10K – $100K)</option>
+            <option>Seed ($100K – $500K)</option>
+            <option>Series A ($500K – $2M)</option>
+            <option>Series B+ ($2M+)</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="problem">Problem to Solve</label>
+          <textarea id="problem" rows="3"
+            placeholder="Describe the core problem your startup will tackle (e.g. Small farmers lack access to real-time soil health data…)" required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="audience">Target Audience</label>
+          <input id="audience" type="text"
+            placeholder="Who are your primary users? (e.g. Millennial freelancers in Southeast Asia)" required />
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="generate-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Generate Startup Idea
+      </button>
+    </form>
+
+    <!-- error -->
+    <div id="error-box"></div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading-state" style="display:none;">
+    <div class="loading-ring"></div>
+    <div>Granite is crafting your startup idea…</div>
+  </div>
+
+  <!-- Result -->
+  <div id="result-section">
+    <div class="card" style="padding:0; overflow:hidden;">
+
+      <div class="result-header">
+        <div class="startup-name" id="r-name">—</div>
+        <div class="tagline" id="r-tagline">—</div>
+      </div>
+
+      <div class="result-body">
+
+        <!-- metrics -->
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-value" id="r-investment">—</div>
+            <div class="metric-label">Estimated Investment</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value" id="r-timeline">—</div>
+            <div class="metric-label">Time to MVP</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value" id="r-market-short">—</div>
+            <div class="metric-label">Target Market</div>
+          </div>
+        </div>
+
+        <!-- main sections grid -->
+        <div class="sections-grid">
+
+          <div class="section-block wide">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              Problem Statement
+            </div>
+            <div class="section-content" id="r-problem">—</div>
+          </div>
+
+          <div class="section-block wide">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Solution
+            </div>
+            <div class="section-content" id="r-solution">—</div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              Key Features
+            </div>
+            <div class="tag-list" id="r-features"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              Tech Stack
+            </div>
+            <div class="tag-list" id="r-tech"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              Revenue Model
+            </div>
+            <div class="section-content" id="r-revenue">—</div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              Target Market
+            </div>
+            <div class="section-content" id="r-target">—</div>
+          </div>
+
+          <div class="section-block wide">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              Go-to-Market Strategy
+            </div>
+            <div class="section-content" id="r-gtm">—</div>
+          </div>
+
+          <div class="section-block wide">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+              Competitive Advantage
+            </div>
+            <div class="section-content" id="r-advantage">—</div>
+          </div>
+
+          <div class="section-block wide">
+            <div class="section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              Success Metrics
+            </div>
+            <div class="tag-list" id="r-metrics"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="regenerate-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.37"/>
+          </svg>
+          Regenerate
+        </button>
+        <button class="btn btn-secondary" id="copy-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy JSON
+        </button>
+        <button class="btn btn-secondary" id="new-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          New Idea
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer>
+  Built with <span>IBM watsonx.ai</span> · ibm/granite-8b-code-instruct &nbsp;|&nbsp; Flask + Python
+</footer>
+
+<script>
+  // ── State ─────────────────────────────────────────────────────────────────
+  let lastPayload  = null;
+  let lastIdeaJson = null;
+
+  // ── DOM refs ──────────────────────────────────────────────────────────────
+  const form          = document.getElementById("idea-form");
+  const generateBtn   = document.getElementById("generate-btn");
+  const regenerateBtn = document.getElementById("regenerate-btn");
+  const copyBtn       = document.getElementById("copy-btn");
+  const newBtn        = document.getElementById("new-btn");
+  const loadingEl     = document.getElementById("loading-state");
+  const resultEl      = document.getElementById("result-section");
+  const errorBox      = document.getElementById("error-box");
+
+  // ── Helpers ───────────────────────────────────────────────────────────────
+  function showError(msg) {
+    errorBox.textContent = "⚠ " + msg;
+    errorBox.style.display = "block";
+  }
+
+  function hideError() {
+    errorBox.style.display = "none";
+    errorBox.textContent   = "";
+  }
+
+  function setLoading(on) {
+    loadingEl.style.display = on ? "flex" : "none";
+    generateBtn.disabled    = on;
+    regenerateBtn.disabled  = on;
+    if (on) {
+      generateBtn.innerHTML = `<div class="spinner"></div> Generating…`;
+    } else {
+      generateBtn.innerHTML = `
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Generate Startup Idea`;
+    }
+  }
+
+  function tag(text, cls = "") {
+    const span = document.createElement("span");
+    span.className = "tag " + cls;
+    span.textContent = text;
+    return span;
+  }
+
+  function setText(id, value) {
+    document.getElementById(id).textContent = value || "—";
+  }
+
+  function setTags(id, items, cls = "") {
+    const el = document.getElementById(id);
+    el.innerHTML = "";
+    (Array.isArray(items) ? items : [items]).forEach(t => el.appendChild(tag(t, cls)));
+  }
+
+  function firstWord(str) {
+    return (str || "").split(/[\s,–-]/)[0];
+  }
+
+  // ── Render result ─────────────────────────────────────────────────────────
+  function renderIdea(idea) {
+    lastIdeaJson = idea;
+
+    setText("r-name",       idea.startup_name);
+    setText("r-tagline",    idea.tagline);
+    setText("r-investment", idea.estimated_investment || "—");
+    setText("r-timeline",   idea.timeline            || "—");
+    setText("r-market-short", firstWord(idea.target_market) || "—");
+    setText("r-problem",    idea.problem_statement);
+    setText("r-solution",   idea.solution);
+    setText("r-revenue",    idea.revenue_model);
+    setText("r-target",     idea.target_market);
+    setText("r-gtm",        idea.go_to_market);
+    setText("r-advantage",  idea.competitive_advantage);
+
+    setTags("r-features", idea.key_features || []);
+    setTags("r-tech",     idea.tech_stack   || [], "green");
+    setTags("r-metrics",  idea.success_metrics || [], "amber");
+
+    resultEl.style.display = "block";
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ── API call ──────────────────────────────────────────────────────────────
+  async function generateIdea(payload) {
+    hideError();
+    setLoading(true);
+    resultEl.style.display = "none";
+
+    try {
+      const res  = await fetch("/generate", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showError(data.error || "Unexpected server error.");
+        return;
+      }
+
+      renderIdea(data.idea);
+    } catch (err) {
+      showError("Network error: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // ── Form submit ───────────────────────────────────────────────────────────
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    lastPayload = {
+      industry: document.getElementById("industry").value,
+      problem:  document.getElementById("problem").value,
+      audience: document.getElementById("audience").value,
+      budget:   document.getElementById("budget").value,
+    };
+    await generateIdea(lastPayload);
+  });
+
+  // ── Regenerate ────────────────────────────────────────────────────────────
+  regenerateBtn.addEventListener("click", () => {
+    if (lastPayload) generateIdea(lastPayload);
+  });
+
+  // ── Copy JSON ─────────────────────────────────────────────────────────────
+  copyBtn.addEventListener("click", () => {
+    if (!lastIdeaJson) return;
+    navigator.clipboard.writeText(JSON.stringify(lastIdeaJson, null, 2)).then(() => {
+      const orig = copyBtn.innerHTML;
+      copyBtn.innerHTML = "✓ Copied!";
+      setTimeout(() => { copyBtn.innerHTML = orig; }, 1800);
+    });
+  });
+
+  // ── New idea ──────────────────────────────────────────────────────────────
+  newBtn.addEventListener("click", () => {
+    resultEl.style.display = "none";
+    lastPayload  = null;
+    lastIdeaJson = null;
+    form.reset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
